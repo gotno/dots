@@ -151,8 +151,12 @@ return {
         end
 
         if #filtered_files > 0 then
-          config.settings.experimental = config.settings.experimental or {}
-          config.settings.experimental.useFlatConfig = true
+          local experimental = config.settings.experimental
+          config.settings.experimental = vim.tbl_extend(
+            'force',
+            type(experimental) == 'table' and experimental or {},
+            { useFlatConfig = true }
+          )
           break
         end
       end

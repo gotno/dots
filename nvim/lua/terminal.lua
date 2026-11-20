@@ -43,7 +43,7 @@ local function update_lazygit_theme()
   for key, spec in pairs(lazygit_theme) do
     local attr = spec.fg and 'fg' or 'bg'
     local hl = vim.api.nvim_get_hl(0, {
-      name = spec[attr],
+      name = spec.fg or spec.bg,
       link = false,
       create = false,
     })

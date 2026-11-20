@@ -33,9 +33,10 @@ return {
       end
     end
 
+    local lua_settings = client.config.settings.Lua
     client.config.settings.Lua = vim.tbl_deep_extend(
       'force',
-      client.config.settings.Lua,
+      type(lua_settings) == 'table' and lua_settings or {},
       {
         runtime = {
           version = 'LuaJIT',
