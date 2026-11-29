@@ -4,6 +4,9 @@ vim.g.maplocalleader = ' '
 
 vim.g.have_nerd_font = true
 
+-- g< to show spill ([+n] indicator)
+require('vim._core.ui2').enable({})
+
 require 'options'
 require 'keymaps'
 require 'autocmds'
@@ -20,9 +23,6 @@ require 'tabline'
 require 'terminal'
 require 'nav'
 require 'treesitter'
-
--- g< to show spill ([+n] indicator)
-require('vim._core.ui2').enable({})
 require 'util'
 
 -- cleanup:
