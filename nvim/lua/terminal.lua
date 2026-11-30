@@ -25,7 +25,6 @@ local function sidekick_width()
 end
 
 local lazygit_theme_path = vim.fn.tempname() .. '.yml'
-local lazygit_env = {}
 local lazygit_theme = {
   activeBorderColor = { fg = 'MatchParen', bold = true },
   cherryPickedCommitBgColor = { fg = 'Identifier' },
@@ -56,9 +55,14 @@ local function update_lazygit_theme()
   vim.fn.writefile(lines, lazygit_theme_path)
 end
 
+-- lazygit writes its current repo dir here on quit, used for on_exit below
+local lazygit_new_dir_file = vim.fn.tempname()
+local lazygit_env = { LAZYGIT_NEW_DIR_FILE = lazygit_new_dir_file }
+
 local lazygit = Terminal:new({
   cmd = function()
     update_lazygit_theme()
+
     if not lazygit_env.LG_CONFIG_FILE then
       local config_files = vim.env.LG_CONFIG_FILE or ''
       if config_files == '' then
@@ -76,11 +80,30 @@ local lazygit = Terminal:new({
     end
     return 'lazygit'
   end,
+
   env = lazygit_env,
+
   on_open = function(term)
     -- LazyGit reloads changed config files when it receives focus.
     vim.api.nvim_chan_send(term.job_id, '\27[I')
   end,
+
+  -- follow lazygit to a new worktree/repo when it quits
+  on_exit = function(term)
+    local ok, lines = pcall(vim.fn.readfile, lazygit_new_dir_file)
+    os.remove(lazygit_new_dir_file)
+    local new_dir = ok and lines[1] and vim.trim(lines[1]) or ''
+    if new_dir == '' or vim.fn.isdirectory(new_dir) == 0 then return end
+    -- toggleterm caches the resolved dir, so point the next open here
+    term.dir = new_dir
+    if vim.fs.normalize(new_dir) ~= vim.fs.normalize(vim.fn.getcwd(-1, -1)) then
+      vim.schedule(function()
+        vim.api.nvim_set_current_dir(new_dir)
+        vim.notify('cwd: ' .. new_dir)
+      end)
+    end
+  end,
+
   hidden = true,
   dir = 'git_dir',
   direction = 'float',
