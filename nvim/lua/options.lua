@@ -48,7 +48,7 @@ vim.o.timeoutlen = 1000
 -- confirm unsaved with option to save
 vim.o.confirm = true
 
-vim.o.sessionoptions='blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions'
+vim.o.sessionoptions='blank,buffers,curdir,folds,help,tabpages,winsize,winpos,localoptions'
 
 -- markdown wants 4 space tabs and that is gross
 vim.g.markdown_recommended_style = 0

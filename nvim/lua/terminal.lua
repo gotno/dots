@@ -98,6 +98,10 @@ local lazygit = Terminal:new({
     term.dir = new_dir
     if vim.fs.normalize(new_dir) ~= vim.fs.normalize(vim.fn.getcwd(-1, -1)) then
       vim.schedule(function()
+        -- leave terminal mode first: session restore runs :normal, which fails in it
+        if vim.api.nvim_get_mode().mode == 't' then
+          vim.api.nvim_feedkeys(vim.keycode('<C-\\><C-n>'), 'nx', false)
+        end
         vim.api.nvim_set_current_dir(new_dir)
         vim.notify('cwd: ' .. new_dir)
       end)

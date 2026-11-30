@@ -4,13 +4,38 @@ vim.pack.add({
 require('auto-session').setup({
   git_use_branch_name = true,
   git_auto_restore_on_branch_change = false,
-  -- session_lens = {
-  --   mappings = {
-  --     delete_session = { 'i', '<c-d>' },
-  --     alternate_session = { 'i', '<c-s>' },
-  --     copy_session = { 'i', '<c-y>' },
-  --   },
-  -- },
+
+  -- save the old session and load the new one on :cd (e.g. after lazygit quits)
+  cwd_change_handling = true,
+
+  -- keep terminals (sidekick, toggleterm) when a session restore wipes buffers
+  preserve_buffer_on_restore = function(buf)
+    return vim.bo[buf].buftype == 'terminal'
+  end,
+
+  -- detach sidekick CLIs before leaving a dir (tmux keeps them running)
+  pre_cwd_changed_cmds = {
+    function()
+      for _, term in pairs(require('sidekick.cli.terminal').terminals) do
+        term:close()
+      end
+    end,
+  },
+
+  no_restore_cmds = {
+    -- no session for the new dir: start clean (startup is handled separately)
+    function(is_startup)
+      if is_startup then return end
+
+      vim.cmd('silent! tabonly | silent! only')
+
+      for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.bo[buf].buftype == '' and not vim.bo[buf].modified then
+          pcall(vim.api.nvim_buf_delete, buf, {})
+        end
+      end
+    end,
+  },
 })
 
 vim.keymap.set(
