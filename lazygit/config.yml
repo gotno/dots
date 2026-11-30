@@ -13,7 +13,8 @@ customCommands:
     description: "Create new worktree from selected branch"
     prompts:
       - type: "input"
-        title: "Create a new worktree from {{ .SelectedLocalBranch.Name }} with what name?"
+        title: "Enter name for worktree from {{ .SelectedLocalBranch.Name }}"
         key: "Name"
         initialValue: ""
-    command: "git worktree add ../{{ .Form.Name }} {{ .SelectedLocalBranch.Name }} -b {{ .Form.Name }}"
+    # create in <main-checkout>-worktrees/, even when run from inside a worktree
+    command: 'git worktree add "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")-worktrees/{{ .Form.Name }}" {{ .SelectedLocalBranch.Name }} -b {{ .Form.Name }}'
