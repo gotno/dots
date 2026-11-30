@@ -8,6 +8,11 @@
       "rev": "02a5588f677970a9bc784115c62bef9e5855499b",
       "src": "https://github.com/rmagatti/auto-session"
     },
+    "bafa.nvim": {
+      "rev": "9de396c78f56392b0d033ebd93c492d2fc8353eb",
+      "src": "https://github.com/dont-be-evil-company/bafa.nvim.git",
+      "version": "'v2.0.0'"
+    },
     "bento.nvim": {
       "rev": "4561b3075a78c3706f305f203b70fbfbbc9bb99c",
       "src": "https://github.com/gotno/bento.nvim",

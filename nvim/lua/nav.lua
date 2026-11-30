@@ -9,35 +9,19 @@ vim.keymap.set({ 'n', 'v' }, '<c-j>', '<cmd>TmuxNavigateDown<cr>')
 vim.keymap.set({ 'n', 'v' }, '<c-k>', '<cmd>TmuxNavigateUp<cr>')
 vim.keymap.set({ 'n', 'v' }, '<c-l>', '<cmd>TmuxNavigateRight<cr>')
 vim.keymap.set({ 'n', 'v' }, '<c-\\>', '<cmd>TmuxNavigatePrevious<cr>')
-
 -- see terminal.lua for in-terminal mappings
 
+-- bafa for buffer management
 vim.pack.add({
-  -- 'https://github.com/serhez/bento.nvim',
-  { src = 'https://github.com/gotno/bento.nvim', version = 'handle-tabpages' },
+  {
+    src = 'https://github.com/dont-be-evil-company/bafa.nvim.git',
+    version = 'v2.0.0',
+  }
 })
-require('bento').setup({
-  ui = {
-    mode = 'floating', -- "floating" | "tabline"
-    floating = {
-      position = "bottom-right", -- See position options below
-      -- offset_x = 0, -- Horizontal offset from position
-      offset_y = -3, -- Vertical offset from position
-      -- dash_char = "─", -- Character for collapsed dashes
-      -- border = "none", -- "rounded" | "single" | "double" | etc. (see :h winborder)
-      -- label_padding = 1, -- Padding around labels
-      minimal_menu = 'dashed', -- nil | "dashed" | "filename" | "full"
-      -- max_rendered_buffers = nil, -- nil (no limit) or number for pagination
-    },
-  },
-})
-
+require('bafa').setup()
 vim.keymap.set(
-  {'n', 'x'},
-  '<leader>;',
-  function()
-    require("bento.ui").toggle_menu()
-  end,
+  {'n', 'x'}, ';',
+  function() require('bafa').toggle() end,
   { noremap = true, silent = true }
 )
 
