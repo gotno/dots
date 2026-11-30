@@ -22,6 +22,16 @@ require('auto-session').setup({
     end,
   },
 
+  -- reattach a sidekick CLI already running (in tmux) for the new dir
+  post_cwd_changed_cmds = {
+    function()
+      local filter = { cwd = true, started = true, external = false }
+      if #require('sidekick.cli.state').get(filter) > 0 then
+        require('sidekick.cli').show({ filter = filter, focus = false })
+      end
+    end,
+  },
+
   no_restore_cmds = {
     -- no session for the new dir: start clean (startup is handled separately)
     function(is_startup)
