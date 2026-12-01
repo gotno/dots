@@ -4,7 +4,7 @@ vim.pack.add({
 require('sidekick').setup({
     nes = {
     ---@type boolean|fun(buf:integer):boolean?
-    enabled = function(buf)
+    enabled = function()
       return vim.g.sidekick_nes ~= false and vim.b.sidekick_nes ~= false
     end,
     debounce = 100,
