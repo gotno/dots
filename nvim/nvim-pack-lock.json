@@ -22,10 +22,6 @@
       "rev": "64e21f84b99d81e4a1e3eaf79292faa185df1cb0",
       "src": "https://github.com/rashedInt32/claude-sessions.nvim"
     },
-    "code-preview.nvim": {
-      "rev": "998deddb57135c4c0634682ca0dd33054bcced59",
-      "src": "https://github.com/Cannon07/code-preview.nvim"
-    },
     "darkmatter-nvim": {
       "rev": "efc6f57000737698ede37f3f02c2b2e7acdc5f8a",
       "src": "https://github.com/stevedylandev/darkmatter-nvim"
