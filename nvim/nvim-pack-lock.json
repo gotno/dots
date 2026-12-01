@@ -13,11 +13,6 @@
       "src": "https://github.com/dont-be-evil-company/bafa.nvim.git",
       "version": "'v2.0.0'"
     },
-    "bento.nvim": {
-      "rev": "4561b3075a78c3706f305f203b70fbfbbc9bb99c",
-      "src": "https://github.com/gotno/bento.nvim",
-      "version": "'handle-tabpages'"
-    },
     "claude-sessions.nvim": {
       "rev": "64e21f84b99d81e4a1e3eaf79292faa185df1cb0",
       "src": "https://github.com/rashedInt32/claude-sessions.nvim"
