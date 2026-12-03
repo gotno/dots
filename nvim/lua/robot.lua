@@ -78,6 +78,14 @@ vim.keymap.set(
 )
 vim.keymap.set(
   {'n', 'x'},
+  ',>',
+  function()
+    require("sidekick.cli").select({ filter = { installed = true } })
+  end,
+  { noremap = true, silent = true }
+)
+vim.keymap.set(
+  {'n', 'x'},
   ',.',
   function()
     require("sidekick.cli").toggle({ name = "copilot", focus = true })
