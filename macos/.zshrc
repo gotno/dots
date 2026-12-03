@@ -38,6 +38,7 @@ alias tma="tmux attach || tmux"
 alias vim="nvim"
 
 alias nvconf="cd $HOME/.config/nvim/ && nvim ."
+alias dots="cd $HOME/dev/dots/ && nvim ."
 
 # source ranger when running it so the underlying shell follows in-app navigation
 alias ranger=". ranger"
