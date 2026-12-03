@@ -7,6 +7,11 @@ vim.g.have_nerd_font = true
 -- g< to show spill ([+n] indicator)
 require('vim._core.ui2').enable({})
 
+vim.o.cmdheight = 0
+vim.pack.add({
+  'https://github.com/rachartier/tiny-cmdline.nvim',
+})
+
 require 'options'
 require 'keymaps'
 require 'autocmds'

@@ -125,6 +125,10 @@
       "rev": "bfa58f4",
       "src": "https://github.com/zaldih/themery.nvim"
     },
+    "tiny-cmdline.nvim": {
+      "rev": "b6bb66ee46421b7965cbc961c9fae89310a87bd1",
+      "src": "https://github.com/rachartier/tiny-cmdline.nvim"
+    },
     "tiny-code-action.nvim": {
       "rev": "91a9c32228e9a7761d241023d9ebb9d11d8fb10d",
       "src": "https://github.com/rachartier/tiny-code-action.nvim"
