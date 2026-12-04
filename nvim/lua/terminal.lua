@@ -52,6 +52,12 @@ local function update_lazygit_theme()
       table.insert(lines, '    ' .. key .. ': ' .. vim.json.encode(colors))
     end
   end
+  local delta = 'delta --' .. vim.o.background .. ' --paging=never --line-numbers'
+  vim.list_extend(lines, {
+    'git:',
+    '  diffRenderers:',
+    '    - command: ' .. vim.json.encode(delta),
+  })
   vim.fn.writefile(lines, lazygit_theme_path)
 end
 
