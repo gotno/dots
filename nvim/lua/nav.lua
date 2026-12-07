@@ -18,7 +18,11 @@ vim.pack.add({
     version = 'v2.0.0',
   }
 })
-require('bafa').setup()
+require('bafa').setup({
+  ui = {
+    position = { preset = 'center' },
+  },
+})
 vim.keymap.set(
   {'n', 'x'}, ';',
   function() require('bafa').toggle() end,
