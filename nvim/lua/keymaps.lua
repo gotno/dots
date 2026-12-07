@@ -58,7 +58,8 @@ map(
     vim.cmd.quit()
   end
 )
-map('n', '<leader>T', '<cmd>$tabnew<cr>')
+map('n', '<leader>t', '<cmd>$tabnew<cr>')
+map('n', '<leader>T', '<cmd>tabclose<cr>')
 
 -- reload buffer
 map('n', '<leader>r', '<cmd>e<cr>')
