@@ -81,6 +81,10 @@ require('gitsigns').setup({
 })
 
 vim.pack.add({
+  'https://github.com/neogitorg/neogit',
+})
+
+vim.pack.add({
   'https://github.com/sindrets/diffview.nvim',
 })
 require('diffview').setup({
@@ -104,8 +108,8 @@ require("remark").setup({
   sign_text = "",
   virtual_text = true,
   github = {
-    mode = "copy", -- "run" creates the pending review w/o copy-pasting
-    open = false, -- w/ "run", open the PR in the browser to submit the review
+    mode = 'run', -- run or copy, run creates the pending review w/o copy-pasting
+    open = true, -- w/ run, open the PR in the browser to submit the review
   },
 })
 vim.keymap.set({ "n", "x" }, "<leader>rc", "<cmd>RemarkComment<cr>")
