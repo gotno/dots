@@ -79,3 +79,38 @@ require('gitsigns').setup({
     map('n', '<leader>gbb', gitsigns.blame)
   end
 })
+
+vim.pack.add({
+  'https://github.com/sindrets/diffview.nvim',
+})
+require('diffview').setup({
+  view = {
+    default = {
+      disable_diagnostics = true,
+    },
+    file_history = {
+      disable_diagnostics = true,
+    },
+  },
+})
+vim.keymap.set('n', '<leader>do', '<cmd>DiffviewOpen<cr>')
+vim.keymap.set('n', '<leader>dc', '<cmd>DiffviewClose<cr>')
+
+vim.pack.add({ "https://github.com/smnatale/remark.nvim" })
+require("remark").setup({
+  open = "vsplit",
+  snippets = true,
+  signs = true,
+  sign_text = "",
+  virtual_text = true,
+  github = {
+    mode = "copy", -- "run" creates the pending review w/o copy-pasting
+    open = false, -- w/ "run", open the PR in the browser to submit the review
+  },
+})
+vim.keymap.set({ "n", "x" }, "<leader>rc", "<cmd>RemarkComment<cr>")
+vim.keymap.set("n", "<leader>rf", "<cmd>RemarkComment!<cr>")
+vim.keymap.set("n", "<leader>re", "<cmd>RemarkEdit<cr>")
+vim.keymap.set("n", "<leader>rx", "<cmd>RemarkDelete<cr>")
+vim.keymap.set("n", "<leader>rd", "<cmd>RemarkDone<cr>")
+vim.keymap.set("n", "<leader>rv", "<cmd>RemarkView<cr>")

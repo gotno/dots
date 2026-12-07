@@ -21,6 +21,10 @@
       "rev": "efc6f57000737698ede37f3f02c2b2e7acdc5f8a",
       "src": "https://github.com/stevedylandev/darkmatter-nvim"
     },
+    "diffview.nvim": {
+      "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
+      "src": "https://github.com/sindrets/diffview.nvim"
+    },
     "duskhaven.nvim": {
       "rev": "9adb53257f2b4571514db111a197b6bef759745c",
       "src": "https://github.com/kbraggins/duskhaven.nvim"
@@ -104,6 +108,10 @@
     "pretty-ts-errors.nvim": {
       "rev": "98ca383e6bf23d6868ff133edce26871ead1214e",
       "src": "https://github.com/youyoumu/pretty-ts-errors.nvim"
+    },
+    "remark.nvim": {
+      "rev": "bd7ac308ee085b983f84b37c00554f37f751de64",
+      "src": "https://github.com/smnatale/remark.nvim"
     },
     "render-markdown.nvim": {
       "rev": "a67f826164c38c836fc6060f32b275c4c43317a7",
