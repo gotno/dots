@@ -101,6 +101,10 @@
       "rev": "76f4cafc49677a34dc8ad8142b773d78ab4a041e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
+    "nvim-scratchpad": {
+      "rev": "54fbc2bf771b48c92f4cd773a1bd2e683aec02d2",
+      "src": "https://github.com/grohith327/nvim-scratchpad"
+    },
     "nvim-treesitter": {
       "rev": "ff9ed1238a7ddc18bdce65b5ef94e62b441fb5f1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
