@@ -3,6 +3,22 @@ git:
     - command: delta --dark --paging=never --line-numbers
 os:
   editPreset: nvim-remote
+  # Inside nvim ($NVIM is set), hide the lazygit float and open the file in a
+  # vsplit instead of the preset's new tab. --remote does not resolve relative
+  # paths against this shell's cwd, so make the path absolute first.
+  edit: >-
+    f={{filename}}; case "$f" in /*) ;; *) f="$PWD/$f" ;; esac;
+    if [ -z "$NVIM" ]; then nvim -- "$f"; else
+    nvim --server "$NVIM" --remote-expr 'execute("close | vsplit")' >/dev/null &&
+    nvim --server "$NVIM" --remote "$f"; fi
+  editAtLine: >-
+    f={{filename}}; case "$f" in /*) ;; *) f="$PWD/$f" ;; esac;
+    if [ -z "$NVIM" ]; then nvim +{{line}} -- "$f"; else
+    nvim --server "$NVIM" --remote-expr 'execute("close | vsplit")' >/dev/null &&
+    nvim --server "$NVIM" --remote "$f" &&
+    nvim --server "$NVIM" --remote-expr 'execute("{{line}}")' >/dev/null; fi
+  # editInTerminal stays unset: the nvim-remote preset suspends lazygit only
+  # when $NVIM is unset, which is what the templates above expect.
   copyToClipboardCmd: printf "\033]52;c;$(printf {{text}} | base64 -w 0)\a" > /dev/tty
 
 customCommands:
