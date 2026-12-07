@@ -18,3 +18,21 @@ customCommands:
         initialValue: ""
     # create in <main-checkout>-worktrees/, even when run from inside a worktree
     command: 'git worktree add "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")-worktrees/{{ .Form.Name }}" {{ .SelectedLocalBranch.Name }} -b {{ .Form.Name }}'
+
+  # Open DiffviewFileHistory in the parent nvim for <base>..<selected branch>.
+  # $NVIM is set when lazygit runs inside an nvim terminal (toggleterm).
+  - key: "D"
+    context: "localBranches"
+    description: "Diffview file history from a base branch to the selected branch"
+    prompts:
+      - type: "menuFromCommand"
+        title: "Base branch for {{ .SelectedLocalBranch.Name }}"
+        key: "Base"
+        command: "git for-each-ref --sort=-committerdate --format='%(refname:short)' refs/heads refs/remotes"
+        filter: "(?P<ref>.+)"
+        valueFormat: "{{ .ref }}"
+        labelFormat: "{{ .ref }}"
+    # hide the lazygit float, then run the command in the parent nvim
+    command: >-
+      [ -n "$NVIM" ] && nvim --server "$NVIM" --remote-send
+      '<cmd>close | DiffviewFileHistory --range={{ .Form.Base }}..{{ .SelectedLocalBranch.Name }} --right-only --no-merges<cr>'
