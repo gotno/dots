@@ -96,6 +96,20 @@ require('diffview').setup({
       disable_diagnostics = true,
     },
   },
+  keymaps = {
+    view = {
+      {
+        'n', 'gF',
+        require('diffview.actions').goto_file_edit,
+        { desc = 'Open the file in the previous tabpage' },
+      },
+      {
+        'n', 'gf',
+        require('diffview.actions').goto_file_split,
+        { desc = 'Open the file in a new split' },
+      },
+    },
+  },
 })
 vim.keymap.set('n', '<leader>do', '<cmd>DiffviewOpen<cr>')
 vim.keymap.set('n', '<leader>dc', '<cmd>DiffviewClose<cr>')
