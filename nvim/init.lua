@@ -36,5 +36,6 @@ vim.pack.add({
 })
 require('nvim-scratchpad').setup({})
 
--- cleanup:
--- :lua =vim.pack.del(vim.iter(vim.pack.get()):filter(function(x) return not x.active end):map(function(x) return x.spec.name end):totable())
+-- `:packupdate` to update to latest version
+-- `:packupdate ++lockfile` to update to lockfile versions
+-- `:packdel ++all` to delete all inactive plugins.
