@@ -20,10 +20,17 @@ require('slimline').setup({
       'mode',
       -- 'path',
       'git',
+      function ()
+        local register = vim.fn.reg_recording()
+        if register ~= '' then
+          return 'recording @' .. register
+        end
+      end,
     },
     center = {
     },
     right = {
+      '%S', -- vim.o.showcmdloc = 'statusline'
       'diagnostics',
       'filetype_lsp',
       'progress',

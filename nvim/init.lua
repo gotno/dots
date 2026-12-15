@@ -8,8 +8,12 @@ vim.g.have_nerd_font = true
 require('vim._core.ui2').enable({})
 
 vim.o.cmdheight = 0
+vim.o.showcmdloc = 'statusline'
 vim.pack.add({
   'https://github.com/rachartier/tiny-cmdline.nvim',
+})
+require('tiny-cmdline').setup({
+  native_types = {},
 })
 
 require 'options'
